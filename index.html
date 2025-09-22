@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AM Academy</title>
+<link rel="icon" href="images/AM.jpg" type="image/jpeg">
+<style>
+html {scroll-behavior: smooth;}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg,#f0f4f8,#d9e4ec);
+  transition: background 0.5s, color 0.5s;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0066cc;
+  color:white;
+  padding:10px 20px;
+  flex-wrap:wrap;
+  transition: background 0.5s;
+}
+.logo{height:50px;}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:15px;
+  margin:0;
+  padding:0;
+  flex-wrap:wrap;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  transition: color 0.3s;
+}
+nav a:hover{color:#ffcc00;}
+.start-btn{
+  background:#ff6600;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+.start-btn:hover{background:#e65c00;}
+.start-btn:active{transform:scale(0.95);}
+#hero{
+  background-image: url('images/cover.jpg');
+  color:white;
+  text-align: right;
+  padding:100px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap:20px;
+}
+#hero h1, #hero p, #hero .start-btn{margin:0;}
+.course-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.course{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:transform 0.3s, background 0.5s, color 0.5s;
+}
+.course:hover{transform:translateY(-5px);}
+.course img{
+  width:100%;
+  border-radius:10px 10px 0 0;
+  height:150px;
+  object-fit:cover;
+}
+.course h3{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.course h3 img{
+  width:24px;
+  height:24px;
+  transition: transform 0.3s, filter 0.3s;
+}
+.course h3 img:hover{
+  transform: scale(1.2) rotate(10deg);
+  filter: brightness(1.3);
+}
+.overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(0,0,0,0.7);
+  color:white;
+  transform:translateY(100%);
+  transition:transform 0.4s;
+  padding:10px;
+}
+.course:hover .overlay{transform:translateY(0);}
+.trainers-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+  justify-content:center;
+}
+#trainers h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+.trainer{
+  position: relative;
+  text-align:center;
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+  width:140px;
+  transition:background 0.5s, color 0.5s;
+  cursor:pointer;
+}
+.trainer img{
+  width:100px;
+  height:100px;
+  object-fit:cover;
+  border-radius:50%;
+}
+.trainer-info {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: max-content;
+  max-width: 200px;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 10;
+}
+.trainer:hover .trainer-info {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Student Reviews */
+#reviews h2{text-align:center;margin-bottom:20px;}
+.review-box{
+  display:flex;
+  align-items:center;
+  background: rgba(255,255,255,0.95);
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 15px auto;
+  max-width: 600px;
+  gap: 15px;
+}
+.review-img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.review-content{text-align:left;}
+.review-text{margin:0;font-style:italic;}
+.review-author{margin:5px 0 0 0;font-weight:bold;}
+
+/* FAQ */
+#faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 80vh;
+  text-align: center;
+}
+#faq h2{text-align:center;margin-bottom:20px;}
+.faq-item{
+  width: 90%;
+  max-width: 600px;
+  text-align: left;
+  background:white;
+  border-radius:10px;
+  margin:10px 0;
+  padding:10px 15px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition: background 0.3s;
+}
+.faq-item:hover{background:#f0f0f0;}
+.faq-question{margin:0;}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease, padding 0.3s ease;
+  margin:5px 0 0 0;
+}
+.faq-answer.show{max-height:200px;padding:5px 0;}
+
+/* Contact */
+#contact h2{text-align:center;margin-bottom:15px;}
+.contact-form{
+  max-width:500px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.contact-form input, .contact-form select, .contact-form button{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+.contact-form button{
+  background:#ff6600;
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:background 0.3s;
+}
+.contact-form button:hover{background:#e65c00;}
+/* status message */
+#formStatus{
+  max-width:500px;
+  margin:8px auto 0;
+  text-align:center;
+  font-weight:600;
+}
+
+/* Dark Mode */
+.dark-mode{
+  background:#1a1a1a;
+  color:#f0f0f0;
+}
+.dark-mode header{background:#333;}
+.dark-mode .course{background:#222;color:#f0f0f0;}
+.dark-mode .overlay{background:rgba(255,255,255,0.2);color:#000;}
+.dark-mode .trainer{background:#222;color:#f0f0f0;}
+.dark-mode .review-box{background:#222;color:#f0f0f0;}
+.dark-mode .faq-item{background:#222;color:#f0f0f0;}
+.dark-mode .contact-form input, .dark-mode .contact-form select{background:#333;color:#f0f0f0;border:1px solid #555;}
+
+h1,h2,h3,p{margin:5px 0;}
+section{padding:20px;}
+@media(max-width:600px){
+  .course-container{grid-template-columns:1fr; gap:15px;}
+  .trainers-container{gap:15px;}
+  header{padding:10px;}
+  #hero{padding:60px 10px; align-items:flex-end;}
+  .review-box{flex-direction:column;align-items:flex-start;}
+}
+button, a:focus{outline:2px solid #ff6600; outline-offset:2px;}
+#scrollTopBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  background: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s, transform 0.3s;
+}
+#scrollTopBtn:hover {background: #e65c00; transform: scale(1.1);}
+#scrollTopBtn:active {transform: scale(0.95);}
+
+/* WhatsApp Button */
+#whatsappBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #25D366;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+#whatsappBtn:hover {transform: scale(1.1);}
+
+/* fade-in helper (improves animations but doesn't remove anything) */
+.fade-in { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="images/AM.jpg" alt="Logo" class="logo" loading="lazy"/>
+  <nav>
+    <ul>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<section id="hero" class="fade-in">
+  <h1>WELCOME TO AM ACADEMY</h1>
+  <p>THE BEST PLACE TO LEARN FROM HOME</p>
+  <button class="start-btn">Get Started</button>
+</section>
+
+<section id="courses" class="fade-in">
+  <h2>Engineering Courses</h2>
+  <div class="course-container">
+    <div class="course fade-in">
+      <img src="images/cad.jpg" alt="AutoCAD" loading="lazy">
+      <div class="overlay">Learn AutoCAD Basics</div>
+      <h3><img src="images/cad.jpg" alt="Icon"> AutoCAD</h3>
+    </div>
+    <div class="course fade-in">
+      <img src="images/Revit.jpg" alt="Revit" loading="lazy">
+      <div class="overlay">Learn Revit for Architecture</div>
+      <h3><img src="images/Revit.jpg" alt="Icon"> Revit</h3>
+    </div>
+    <div class="course fade-in">
+      <img src="images/max.jpg" alt="3D Max" loading="lazy">
+      <div class="overlay">Learn 3D Max Modeling</div>
+      <h3><img src="images/max.jpg" alt="Icon"> 3D Max</h3>
+    </div>
+    <div class="course fade-in">
+      <img src="images/solidwork.jpg" alt="SolidWorks" loading="lazy">
+      <div class="overlay">3D SolidWorks Design</div>
+      <h3><img src="images/solidwork.jpg" alt="Icon"> SolidWorks</h3>
+    </div>
+  </div>
+
+  <h2>Programming Courses</h2>
+  <div class="course-container">
+    <div class="course fade-in">
+      <img src="images/Web.jpg" alt="Web Development" loading="lazy">
+      <div class="overlay">Full Web Development Course</div>
+      <h3><img src="images/Web.jpg" alt="Icon"> Web Development</h3>
+    </div>
+    <div class="course fade-in">
+      <img src="images/app.jpg" alt="Mobile App" loading="lazy">
+      <div class="overlay">Learn Mobile App Development</div>
+      <h3><img src="images/app.jpg" alt="Icon"> Mobile App</h3>
+    </div>
+    <div class="course fade-in">
+      <img src="images/Cyber.jpg" alt="Cyber Security" loading="lazy">
+      <div class="overlay">Cyber Security Basics</div>
+      <h3><img src="images/Cyber.jpg" alt="Icon"> Cyber Security</h3>
+    </div>
+  </div>
+</section>
+
+<section id="trainers" class="fade-in">
+  <h2>Trainers</h2>
+  <div class="trainers-container">
+    <div class="trainer fade-in">
+      <img src="images/trainer1.jpg" alt="Trainer">
+      <div class="trainer-info">Mr. Ahmed<br>Senior AutoCAD Trainer</div>
+      <p>Mr. Ahmed</p>
+    </div>
+    <div class="trainer fade-in">
+      <img src="images/trainer2.jpg" alt="Trainer">
+      <div class="trainer-info">Ms. Sarah<br>Web Development Expert</div>
+      <p>Ms. Sarah</p>
+    </div>
+    <div class="trainer fade-in">
+      <img src="images/trainer3.jpg" alt="Trainer">
+      <div class="trainer-info">Mr. Ali<br>3D Modeling Specialist</div>
+      <p>Mr. Ali</p>
+    </div>
+    <div class="trainer fade-in">
+      <img src="images/trainer4.jpg" alt="Trainer">
+      <div class="trainer-info">Ms. Reem<br>Cyber Security Trainer</div>
+      <p>Ms. Reem</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="fade-in">
+  <h2>Student Reviews</h2>
+  <div class="review-box">
+    <img src="images/student1.jpg" class="review-img" alt="Mohamed">
+    <div class="review-content">
+      <p class="review-text">"The AutoCAD course was excellent and the trainer was very clear!"</p>
+      <p class="review-author">- Mohamed</p>
+    </div>
+  </div>
+  <div class="review-box">
+    <img src="images/student2.jpg" class="review-img" alt="Ahmed">
+    <div class="review-content">
+      <p class="review-text">"I learned a lot of new things in SolidWorks."</p>
+      <p class="review-author">- Ahmed</p>
+    </div>
+  </div>
+  <div class="review-box">
+    <img src="images/student3.jpg" class="review-img" alt="Sarah">
+    <div class="review-content">
+      <p class="review-text">"Programming content was useful and organized."</p>
+      <p class="review-author">- Sarah</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="fade-in">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item fade-in">
+    <h3 class="faq-question">Are the courses online?</h3>
+    <p class="faq-answer">Yes, all courses are available online and recorded.</p>
+  </div>
+  <div class="faq-item fade-in">
+    <h3 class="faq-question">Do I get a certificate?</h3>
+    <p class="faq-answer">Yes, you receive a verified certificate after completing the course.</p>
+  </div>
+  <div class="faq-item fade-in">
+    <h3 class="faq-question">Can I access the courses anytime?</h3>
+    <p class="faq-answer">Yes, once enrolled, you can access the courses 24/7.</p>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <h2>Contact Us</h2>
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <select name="course" required>
+      <option value="">Select Course</option>
+      <option>AutoCAD</option>
+      <option>Revit</option>
+      <option>3D Max</option>
+      <option>SolidWorks</option>
+      <option>Web Development</option>
+      <option>Mobile App</option>
+      <option>Cyber Security</option>
+    </select>
+    <button type="submit">Send</button>
+  </form>
+  <div id="formStatus" aria-live="polite"></div>
+</section>
+
+<button id="scrollTopBtn" title="Go to top" aria-label="Scroll to top">⬆</button>
+<a id="whatsappBtn" href="https://wa.me/+201033241156" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+<!-- EmailJS SDK (replace if you prefer the official CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+/* ========= IMPORTANT ========
+   Replace these placeholders with your EmailJS values:
+   - YOUR_PUBLIC_KEY  (from EmailJS Integration/API Keys)
+   - YOUR_SERVICE_ID  (the service you added, e.g. 'gmail')
+   - YOUR_TEMPLATE_ID (the template id you created)
+   - YOUR_PHONE_NUMBER (WhatsApp number in international format without +, e.g. 201234567890)
+   ============================ */
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Initialize EmailJS (do this after SDK loaded)
+  try {
+    emailjs.init("TdV8bmasCY4FA43y2"); // <-- ضع هنا Public Key من EmailJS
+  } catch (e) {
+    console.warn("EmailJS init failed (SDK missing or wrong path).", e);
+  }
+
+  // Start button scroll
+  const startBtn = document.querySelector(".start-btn");
+  if(startBtn){
+    startBtn.addEventListener("click", () => {
+      const coursesSection = document.querySelector("#courses");
+      if(coursesSection){
+        coursesSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  // FAQ toggle
+  document.querySelectorAll(".faq-question").forEach(q=>{
+    q.addEventListener("click",()=>{
+      const answer=q.nextElementSibling;
+      answer.classList.toggle("show");
+    });
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById("darkToggle");
+  if(darkToggle){
+    darkToggle.addEventListener("click",()=>{
+      document.body.classList.toggle("dark-mode");
+    });
+  }
+
+  // Intersection Observer for fade-in
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOptions = { threshold: 0.2 };
+  const appearOnScroll = new IntersectionObserver((entries, observer)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  if(scrollTopBtn){
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.style.display = (window.scrollY > 300) ? "block" : "none";
+    });
+    scrollTopBtn.style.display = "none";
+  }
+
+  // WhatsApp button - update href directly in HTML (placeholder present)
+  const whatsappBtn = document.getElementById("whatsappBtn");
+  if(whatsappBtn){
+    // if you prefer JS open instead of anchor, uncomment below:
+    // whatsappBtn.addEventListener('click', ()=> window.open('https://wa.me/YOUR_PHONE_NUMBER','_blank'));
+  }
+
+  // Contact form submission with status message and alerts
+  const contactForm = document.querySelector(".contact-form");
+  const formStatus = document.getElementById("formStatus");
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const course = this.course.value;
+
+      // clear previous status
+      if(formStatus) { formStatus.textContent = ""; formStatus.style.color = ""; }
+
+      if(!name || !email || !course){
+        if(formStatus){ formStatus.textContent = "من فضلك اكمل كل الحقول المطلوبة."; formStatus.style.color = "#cc3300"; }
+        alert("من فضلك اكمل كل الحقول المطلوبة.");
+        return;
+      }
+
+      // prepare params (match your EmailJS template variables)
+      const templateParams = {
+        from_name: name,
+        from_email: email,
+        course: course,
+        time: new Date().toLocaleString()
+      };
+
+      // Send via EmailJS
+      // NOTE: replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual IDs
+      emailjs.send("service_xf2b9mb", "template_4d8t2b8", templateParams)
+      .then(function(response) {
+        // Success
+        if(formStatus){ formStatus.textContent = "تم إرسال الطلب بنجاح! سنتواصل معك قريبًا."; formStatus.style.color = "#008000"; }
+        alert("تم إرسال الطلب بنجاح! شكراً لتواصلك معنا.");
+        contactForm.reset();
+      }, function(error) {
+        // Failure
+        if(formStatus){ formStatus.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى."; formStatus.style.color = "#cc3300"; }
+        alert("حدث خطأ أثناء الإرسال، حاول مرة أخرى.");
+        console.error("EmailJS Error:", error);
+      }).catch(function(err){
+        if(formStatus){ formStatus.textContent = "حدث خطأ غير متوقع."; formStatus.style.color = "#cc3300"; }
+        console.error("Unexpected Error:", err);
+        alert("حدث خطأ غير متوقع. راجع الكونسول.");
+      });
+    });
+  }
+
+  // Extra: make trainer tooltips accessible on focus
+  document.querySelectorAll('.trainer').forEach(tr => {
+    tr.addEventListener('focusin', () => {
+      const info = tr.querySelector('.trainer-info');
+      if(info){ info.style.opacity = '1'; info.style.visibility = 'visible'; }
+    });
+    tr.addEventListener('focusout', () => {
+      const info = tr.querySelector('.trainer-info');
+      if(info){ info.style.opacity = ''; info.style.visibility = ''; }
+    });
+  });
+
+}); // DOMContentLoaded
+</script>
+</body>
+</html>
